@@ -23,6 +23,7 @@ return {
                 -- windows friendly file ignore patters below
                 file_ignore_patterns = {
                     "^.git[/\\]",
+                    "^.zig%-cache[/\\]",
                     "node_modules[/\\]",
                     "%.pyc$",
                     "__pycache__[/\\]",

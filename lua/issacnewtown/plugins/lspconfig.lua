@@ -82,6 +82,7 @@ return {
 
         vim.lsp.enable({
             "lua_ls",
+            "zls",
             -- "rust_analyzer",
             -- "clangd",
             -- "ts_ls",
