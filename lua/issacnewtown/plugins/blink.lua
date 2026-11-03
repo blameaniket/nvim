@@ -1,11 +1,10 @@
 return {
     'saghen/blink.cmp',
-    dependencies = { 
-    },
+    dependencies = {},
     version = '1.*',
     config = function()
         require("blink.cmp").setup({
-            keymap = { 
+            keymap = {
                 preset = 'default',
                 ["<Tab>"] = {
                     "snippet_forward",
@@ -23,7 +22,7 @@ return {
             },
 
             completion = {
-                documentation = { 
+                documentation = {
                     auto_show = true,
                     window = { border = "rounded" },
                 },

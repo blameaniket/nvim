@@ -1,6 +1,0 @@
-return {
-    "https://github.com/mason-org/mason.nvim.git",
-    config = function()
-        require("mason").setup()
-    end
-}

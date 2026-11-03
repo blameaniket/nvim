@@ -13,7 +13,7 @@ return {
     --         -- vim.cmd([[color atlas]])
     --     end
     -- },
-    -- { 'ThunderBoltCODMYT/gruber-darker.vim' },
+    { 'ThunderBoltCODMYT/gruber-darker.vim', lazy = true },
     {
         "sainnhe/gruvbox-material",
         lazy = true,
@@ -35,6 +35,7 @@ return {
     },
     {
         "RRethy/base16-nvim",
+        -- lazy = true,
         lazy = false,
         priority = 1000,
         config = function()
@@ -42,90 +43,115 @@ return {
                 telescope = false,
             })
 
-            vim.cmd([[color base16-github-dark]])
+            vim.cmd([[color base16-vesper]])
         end
-    }
-    -- { "folke/tokyonight.nvim" },
-    -- {
-    --     "ellisonleao/gruvbox.nvim",
-    --     config = function()
-    --         require("gruvbox").setup({
-    --             terminal_colors = true, -- add neovim terminal colors
-    --             undercurl = true,
-    --             underline = false,
-    --             bold = true,
-    --             italic = {
-    --                 strings = false,
-    --                 emphasis = false,
-    --                 comments = false,
-    --                 operators = false,
-    --                 folds = false,
-    --             },
-    --             strikethrough = true,
-    --             invert_selection = false,
-    --             invert_signs = false,
-    --             invert_tabline = false,
-    --             invert_intend_guides = false,
-    --             inverse = true, -- invert background for search, diffs, statuslines and errors
-    --             contrast = "", -- can be "hard", "soft" or empty string
-    --             palette_overrides = {},
-    --             overrides = {},
-    --             dim_inactive = false,
-    --             transparent_mode = true,
-    --         })
-    --     end,
-    -- },
+    },
+    {
+        'projekt0n/github-nvim-theme',
+        name = 'github-theme',
+        lazy = true, -- make sure we load this during startup if it is your main colorscheme
+        -- priority = 1000, -- make sure to load this before all the other start plugins
+        config = function()
+            require('github-theme').setup({
+            })
 
-    -- {
-    --     "rebelot/kanagawa.nvim",
-    --     lazy = false,
-    --     priority = 1000,
-    --     config = function()
-    --         require('kanagawa').setup({
-    --             colors = {                   -- add/modify theme and palette colors
-    --                 palette = {},
-    --                 theme = {
-    --                     all = {
-    --                         ui = {
-    --                             bg_gutter = "none"
-    --                         }
-    --                     }
-    --                 },
-    --             },
-    --             background = {               -- map the value of 'background' option to a theme
-    --                 dark = "dragon",           -- try "dragon" !
-    --                 light = "lotus"
-    --             },
-    --             overrides = function(colors) -- add/modify highlights
-    --                 local theme = colors.theme
-    --
-    --                 return {
-    --                     NormalFloat = { bg = "none" },
-    --                     FloatBorder = { bg = "none" },
-    --                     FloatTitle = { bg = "none" },
-    --
-    --                     -- Save an hlgroup with dark background and dimmed foreground
-    --                     -- so that you can use it where your still want darker windows.
-    --                     -- E.g.: autocmd TermOpen * setlocal winhighlight=Normal:NormalDark
-    --                     NormalDark = { fg = theme.ui.fg_dim, bg = theme.ui.bg_m3 },
-    --
-    --                     -- Popular plugins that open floats will link to NormalFloat by default;
-    --                     -- set their background accordingly if you wish to keep them dark and borderless
-    --                     LazyNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
-    --                     MasonNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
-    --
-    --                     TelescopeSelectionCaret = { fg = "white", bg = "NONE" },                        
-    --
-    --                     Pmenu = { fg = theme.ui.shade0, bg = theme.ui.bg_p1 },  -- add `blend = vim.o.pumblend` to enable transparency
-    --                     PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
-    --                     PmenuSbar = { bg = theme.ui.bg_m1 },
-    --                     PmenuThumb = { bg = theme.ui.bg_p2 },
-    --                 }
-    --             end    
-    --
-    --         })
-    --
-    --         vim.cmd([[colorscheme kanagawa]])
-    --     end
-    -- }
+            vim.cmd('colorscheme github_dark_default')
+        end,
+    },
+    { "folke/tokyonight.nvim", lazy = true },
+    {
+        "ellisonleao/gruvbox.nvim",
+        lazy = true,
+        config = function()
+            require("gruvbox").setup({
+                terminal_colors = true, -- add neovim terminal colors
+                undercurl = true,
+                underline = false,
+                bold = true,
+                italic = {
+                    strings = false,
+                    emphasis = false,
+                    comments = false,
+                    operators = false,
+                    folds = false,
+                },
+                strikethrough = true,
+                invert_selection = false,
+                invert_signs = false,
+                invert_tabline = false,
+                invert_intend_guides = false,
+                inverse = true, -- invert background for search, diffs, statuslines and errors
+                contrast = "", -- can be "hard", "soft" or empty string
+                palette_overrides = {},
+                overrides = {},
+                dim_inactive = false,
+                transparent_mode = true,
+            })
+        end,
+    },
+
+    {
+        "rebelot/kanagawa.nvim",
+        lazy = true,
+        config = function()
+            require('kanagawa').setup({
+                colors = {                   -- add/modify theme and palette colors
+                    palette = {},
+                    theme = {
+                        all = {
+                            ui = {
+                                bg_gutter = "none"
+                            }
+                        }
+                    },
+                },
+                background = {               -- map the value of 'background' option to a theme
+                    dark = "dragon",           -- try "dragon" !
+                    light = "lotus"
+                },
+                overrides = function(colors) -- add/modify highlights
+                    local theme = colors.theme
+
+                    return {
+                        NormalFloat = { bg = "none" },
+                        FloatBorder = { bg = "none" },
+                        FloatTitle = { bg = "none" },
+
+                        -- Save an hlgroup with dark background and dimmed foreground
+                        -- so that you can use it where your still want darker windows.
+                        -- E.g.: autocmd TermOpen * setlocal winhighlight=Normal:NormalDark
+                        NormalDark = { fg = theme.ui.fg_dim, bg = theme.ui.bg_m3 },
+
+                        -- Popular plugins that open floats will link to NormalFloat by default;
+                        -- set their background accordingly if you wish to keep them dark and borderless
+                        LazyNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
+                        MasonNormal = { bg = theme.ui.bg_m3, fg = theme.ui.fg_dim },
+
+                        TelescopeSelectionCaret = { fg = "white", bg = "NONE" },                        
+
+                        Pmenu = { fg = theme.ui.shade0, bg = theme.ui.bg_p1 },  -- add `blend = vim.o.pumblend` to enable transparency
+                        PmenuSel = { fg = "NONE", bg = theme.ui.bg_p2 },
+                        PmenuSbar = { bg = theme.ui.bg_m1 },
+                        PmenuThumb = { bg = theme.ui.bg_p2 },
+                    }
+                end    
+
+            })
+
+            -- vim.cmd([[colorscheme kanagawa]])
+        end
+    },
+    {
+        "rose-pine/neovim",
+        lazy = true,
+        name = "rose-pine",
+        config = function()
+            require('rose-pine').setup({
+                disable_background = true,
+                styles = {
+                    italic = false,
+                },
+            })
+        end
+    },
 }

@@ -6,20 +6,26 @@ return {
         -- { 'nvim-mini/mini.icons', version = '*' },
         -- "https://github.com/nvim-tree/nvim-web-devicons"
     },
-
     config = function()
-
         local actions = require("telescope.actions")
         local action_layout = require("telescope.actions.layout")
         require('telescope').setup({
             defaults = {
                 previewer = false,
                 borderchars = { "", "", "", "", "", "", "", "" },
+                -- file_ignore_patterns = {
+                --     "^.git/",
+                --     "node_modules/",
+                --     "%.pyc$",
+                --     "__pycache__/",
+                -- },
+                -- above are for linux or unix based filesystems with dir/
+                -- windows friendly file ignore patters below
                 file_ignore_patterns = {
-                    "^.git/",
-                    "node_modules/",
+                    "^.git[/\\]",
+                    "node_modules[/\\]",
                     "%.pyc$",
-                    "__pycache__/",
+                    "__pycache__[/\\]",
                 },
                 mappings = {
                     n = {
@@ -31,8 +37,9 @@ return {
                 }
             }
         })
-        -- require('telescope').load_extension('fzf')
-        require("telescope").load_extension('harpoon')
+
+        require('telescope').load_extension('fzf')
+        -- require("telescope").load_extension('harpoon')
 
         -- require("nvim-web-devicons").setup({})
         -- require('mini.icons').setup()
@@ -45,6 +52,7 @@ return {
             local opts = {
                 previewer = false,
                 hidden = true,
+                no_ignore = true,
                 borderchars = { "", "", "", "", "", "", "", "" },
             }
 
@@ -85,20 +93,17 @@ return {
             --     }
             -- }
             -- builtin.builtin(opts)
-
             builtin.colorscheme(themes.get_dropdown())
-
-
         end)
 
 
-        vim.keymap.set("n", "<C-f>", function()
-            local opts = {
-                previewer = false,
-                hidden = true,
-            }
-            require("telescope").extensions.harpoon.marks(themes.get_dropdown(opts))
-        end, { desc = "Open Harpoon marks with custom layout" })
+        -- vim.keymap.set("n", "<C-f>", function()
+        --     local opts = {
+        --         previewer = false,
+        --         hidden = true,
+        --     }
+        --     require("telescope").extensions.harpoon.marks(themes.get_dropdown(opts))
+        -- end, { desc = "Harpoon marks with custom layout" })
 
 
         require("issacnewtown.telescope.multigrep").setup()

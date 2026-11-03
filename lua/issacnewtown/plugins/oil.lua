@@ -2,13 +2,11 @@ return {
     "stevearc/oil.nvim",
     config = function()
         local show_details = false
-
-        require("oil").setup {
+        require("oil").setup({
             default_file_explorer = true,
             view_options = {
                 show_hidden = true,
             },
-
             columns = {
                 -- "icon",
                 "permissions",
@@ -23,7 +21,6 @@ return {
                 ["<C-s>"] = false,
                 ["."] = function()
                     show_details = not show_details
-
                     if show_details then
                         require("oil").set_columns({ "permissions", "size", "mtime" })
                     else
@@ -32,8 +29,8 @@ return {
                 end,
 
             }
-        }
+        })
 
-        vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+        vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>")
     end,
 }

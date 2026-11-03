@@ -1,5 +1,4 @@
-
-return { 
+return {
     "tpope/vim-fugitive",
     config = function()
         vim.keymap.set("n", "<M-g>", ":Git<CR>")
