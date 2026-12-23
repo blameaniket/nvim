@@ -35,15 +35,15 @@ return {
     },
     {
         "RRethy/base16-nvim",
-        -- lazy = true,
-        lazy = false,
-        priority = 1000,
+        lazy = true,
+        -- lazy = false,
+        -- priority = 1000,
         config = function()
             require('base16-colorscheme').with_config({
                 telescope = false,
             })
 
-            vim.cmd([[color base16-vesper]])
+            -- vim.cmd([[color base16-vesper]])
         end
     },
     {
@@ -61,7 +61,7 @@ return {
     { "folke/tokyonight.nvim", lazy = true },
     {
         "ellisonleao/gruvbox.nvim",
-        lazy = true,
+        lazy = false,
         config = function()
             require("gruvbox").setup({
                 terminal_colors = true, -- add neovim terminal colors
@@ -87,6 +87,8 @@ return {
                 dim_inactive = false,
                 transparent_mode = true,
             })
+
+            vim.cmd([[colorscheme gruvbox]])
         end,
     },
 

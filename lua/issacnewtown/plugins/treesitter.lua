@@ -4,7 +4,7 @@ return {
     lazy = false,
     init = function()
         local parsers = {
-            -- "cpp",
+            "cpp",
             -- "lua",
             -- "vim",
             -- "vimdoc",

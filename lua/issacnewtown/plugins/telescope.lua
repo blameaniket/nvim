@@ -13,21 +13,17 @@ return {
             defaults = {
                 previewer = false,
                 borderchars = { "", "", "", "", "", "", "", "" },
-                -- file_ignore_patterns = {
-                --     "^.git/",
-                --     "node_modules/",
-                --     "%.pyc$",
-                --     "__pycache__/",
-                -- },
+                file_ignore_patterns = {
+                    "^.git/",
+                    "node_modules/",
+                    "%.pyc$",
+                    "__pycache__/",
+                },
                 -- above are for linux or unix based filesystems with dir/
                 -- windows friendly file ignore patters below
-                file_ignore_patterns = {
-                    "^.git[/\\]",
-                    "^.zig%-cache[/\\]",
-                    "node_modules[/\\]",
-                    "%.pyc$",
-                    "__pycache__[/\\]",
-                },
+                -- file_ignore_patterns = {
+                --     "^.git[/\\]",
+                -- },
                 mappings = {
                     n = {
                         ["<M-p>"] = action_layout.toggle_preview,
@@ -49,29 +45,29 @@ return {
         local builtin = require("telescope.builtin")
         local themes = require("telescope.themes")
 
-        vim.keymap.set("n", "<C-p>", function ()
-            local opts = {
-                previewer = false,
-                hidden = true,
-                no_ignore = true,
-                borderchars = { "", "", "", "", "", "", "", "" },
-            }
-
-            builtin.find_files(opts)
-        end)
-
-        vim.keymap.set("n", "<M-b>", function()
-            local opts = {
-                previewer = false,
-                borderchars = { "", "", "", "", "", "", "", "" },
-            }
-            builtin.buffers(themes.get_dropdown(opts))
-            -- builtin.buffers()
-        end)
-        vim.keymap.set("n", "<M-h>", builtin.help_tags)
-        vim.keymap.set('n', '<leader>W', function()
-            builtin.grep_string({ search = vim.fn.input("Grep > ") })
-        end)
+        -- vim.keymap.set("n", "<C-p>", function ()
+        --     local opts = {
+        --         previewer = false,
+        --         hidden = true,
+        --         -- no_ignore = true,
+        --         borderchars = { "", "", "", "", "", "", "", "" },
+        --     }
+        --
+        --     builtin.find_files(opts)
+        -- end)
+        --
+        -- vim.keymap.set("n", "<M-b>", function()
+        --     local opts = {
+        --         previewer = false,
+        --         borderchars = { "", "", "", "", "", "", "", "" },
+        --     }
+        --     builtin.buffers(themes.get_dropdown(opts))
+        --     -- builtin.buffers()
+        -- end)
+        -- vim.keymap.set("n", "<M-h>", builtin.help_tags)
+        -- vim.keymap.set('n', '<leader>W', function()
+        --     builtin.grep_string({ search = vim.fn.input("Grep > ") })
+        -- end)
         vim.keymap.set('n', '<C-s>', function()
             local opts = {
                 previewer = false,
@@ -107,7 +103,7 @@ return {
         -- end, { desc = "Harpoon marks with custom layout" })
 
 
-        require("issacnewtown.telescope.multigrep").setup()
+        -- require("issacnewtown.telescope.multigrep").setup()
         -- require("issacnewtown.telescope.command_palette").setup()
     end
 }

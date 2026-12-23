@@ -1,8 +1,8 @@
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+  group = vim.api.nvim_create_augroup('vim-highlight-yank', { clear = true }),
+  callback = function() vim.hl.hl_op({ higroup = "IncSearch", timeout = 150 }) end,
 })
 
 
@@ -20,6 +20,22 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   callback = function()
     vim.fn.system("pkill hyprpaper")
     vim.fn.system("hyprpaper >/dev/null 2>&1 &")
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+  pattern = vim.fn.expand("~/.config/waybar/config.jsonc"),
+  callback = function()
+    vim.fn.system("pkill waybar")
+    vim.fn.system("waybar >/dev/null 2>&1 &")
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+  pattern = vim.fn.expand("~/.config/waybar/style.css"),
+  callback = function()
+    vim.fn.system("pkill waybar")
+    vim.fn.system("waybar >/dev/null 2>&1 &")
   end,
 })
 
