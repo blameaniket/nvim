@@ -130,7 +130,7 @@ return {
                     enforce_time_budget = false, -- apply time_budget_ms even before anything matched (off = zero-match queries scan everything)
                     modes = { 'plain', 'regex', 'fuzzy', 'definition_only' },
                     trim_whitespace = false,
-                    classify_definitions = true, -- show matching definitions first within each page
+                    classify_definitions = false, -- show matching definitions first within each page
                     enable_filename_constraint = false, -- treat filename-like tokens (e.g. `score.rs`) in a grep query as a file-path filter scoping the search; off = searched as literal text
                     location_format = ':%d:%d', -- printf format for line:col prefix in grep results, e.g. ':%d' for line-only
                 },

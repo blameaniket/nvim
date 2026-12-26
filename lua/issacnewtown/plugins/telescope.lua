@@ -2,7 +2,7 @@ return {
     'nvim-telescope/telescope.nvim', version = '*',
     dependencies = {
         'nvim-lua/plenary.nvim',
-        { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+        -- { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
         -- { 'nvim-mini/mini.icons', version = '*' },
         -- "https://github.com/nvim-tree/nvim-web-devicons"
     },
@@ -35,7 +35,7 @@ return {
             }
         })
 
-        require('telescope').load_extension('fzf')
+        -- require('telescope').load_extension('fzf')
         -- require("telescope").load_extension('harpoon')
 
         -- require("nvim-web-devicons").setup({})
@@ -55,7 +55,7 @@ return {
         --
         --     builtin.find_files(opts)
         -- end)
-        --
+
         -- vim.keymap.set("n", "<M-b>", function()
         --     local opts = {
         --         previewer = false,
