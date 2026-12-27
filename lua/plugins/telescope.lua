@@ -13,17 +13,6 @@ return {
             defaults = {
                 previewer = false,
                 borderchars = { "", "", "", "", "", "", "", "" },
-                file_ignore_patterns = {
-                    "^.git/",
-                    "node_modules/",
-                    "%.pyc$",
-                    "__pycache__/",
-                },
-                -- above are for linux or unix based filesystems with dir/
-                -- windows friendly file ignore patters below
-                -- file_ignore_patterns = {
-                --     "^.git[/\\]",
-                -- },
                 mappings = {
                     n = {
                         ["<M-p>"] = action_layout.toggle_preview,
