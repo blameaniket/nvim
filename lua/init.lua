@@ -1,8 +1,0 @@
-require("remaps")
-require("set")
-require("lazy")
-require("autocmd")
-require("statusline")
--- require("issacnewtown.compile")
--- require("issacnewtown.terminal")
--- require("issacnewtown.lspconfig")

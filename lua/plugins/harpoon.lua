@@ -1,18 +1,48 @@
 return {
     'ThePrimeagen/harpoon',
-    dependencies = {
-        'nvim-lua/plenary.nvim',
-    },
-
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    branch = "harpoon2",
     config = function()
-        local mark = require("harpoon.mark")
-        local ui = require("harpoon.ui")
+        local harpoon = require('harpoon')
+        harpoon:setup({
+            settings = {
+                save_on_toggle = true,
+                sync_on_ui_close = true,
+                key = function()
+                    return vim.loop.cwd()
+                end,
+            },
+        })
 
-        vim.keymap.set("n", "<leader>a", function() mark.add_file() end)
-        vim.keymap.set("n", "<leader><leader>", function() ui.toggle_quick_menu() end)
+        local harpoon_extensions = require("harpoon.extensions")
+        harpoon:extend(harpoon_extensions.builtins.highlight_current_file())
 
-        vim.keymap.set("n", "<C-j>", function() ui.nav_file(1) end)
-        vim.keymap.set("n", "<C-k>", function() ui.nav_file(2) end)
-        vim.keymap.set("n", "<C-l>", function() ui.nav_file(3) end)
+        -- basic telescope configuration
+        local conf = require("telescope.config").values
+        local function toggle_telescope(harpoon_files)
+            local file_paths = {}
+            for _, item in ipairs(harpoon_files.items) do
+                table.insert(file_paths, item.value)
+            end
+
+            require("telescope.pickers").new({}, {
+                prompt_title = "Harpoon",
+                finder = require("telescope.finders").new_table({
+                    results = file_paths,
+                }),
+                previewer = conf.file_previewer({}),
+                sorter = conf.generic_sorter({}),
+            }):find()
+        end
+
+        vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
+        -- vim.keymap.set("n", "<leader><leader>", function() toggle_telescope(harpoon:list()) end,
+        -- { desc = "Open harpoon window" })
+
+        vim.keymap.set("n", "<leader><leader>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
+
+        vim.keymap.set("n", "<C-j>", function() harpoon:list():select(1) end)
+        vim.keymap.set("n", "<C-k>", function() harpoon:list():select(2) end)
+        vim.keymap.set("n", "<C-l>", function() harpoon:list():select(3) end)
     end
 }
